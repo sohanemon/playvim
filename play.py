@@ -52,8 +52,9 @@ def main():
     # --- Prompt for Selection ---
     while True:
         try:
+            prompt_text = f"[bold cyan]Enter the number of the video to play (1-{len(results)}), or 0 to exit[/bold cyan]"
             choice = IntPrompt.ask(
-                f"[bold cyan]Enter the number of the video to play (1-{len(results)}), or 0 to exit[/bold cyan]",
+                prompt_text,
                 choices=[str(i) for i in range(len(results) + 1)],
                 show_choices=False
             )
@@ -73,10 +74,9 @@ def main():
             # Construct the command to play audio only with mpv
             command = ['mpv', '--no-video', url]
             
-            subprocess.run(command, check=True)
+            subprocess.run(command, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             
-            console.print(f"
-[bold green]Finished playing '[italic]{title}[/italic]'.[/bold green]")
+            console.print(f"[bold green]Finished playing '[italic]{title}[/italic]'.[/bold green]")
             # After playing, re-display the prompt to choose another song
             console.print("\n[bold cyan]Select another song or enter 0 to exit.[/bold cyan]")
 
