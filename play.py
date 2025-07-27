@@ -29,13 +29,12 @@ def parse_duration(duration_str: str) -> int:
     return parts[0]
 
 def generate_search_renderable(query: str) -> Align:
-    prompt_text = Text.from_markup(f"[bold cyan]Enter your music search query[/bold cyan]: {query}▌")
+    prompt_text = Text.from_markup(f"[bold cyan]Search[/bold cyan]: {query}▌")
     title_group = Group(
         Text("YouTube Audio Player", style="bold magenta", justify="center"),
         Text("Powered by youtube-search-python, rich, and mpv", justify="center"),
         "\n",
         prompt_text,
-        Text("\nPress Enter to search, Esc to exit", style="dim", justify="center")
     )
     return Align.center(title_group, vertical="middle")
 
@@ -51,9 +50,7 @@ def generate_song_list_renderable(results: list, selected_index: int) -> Group:
         title = video.get('title', 'N/A')
         if len(title) > 68: title = title[:67] + "…"
         table.add_row(str(i + 1), title, video.get('duration', 'N/A'), video.get('channel', {}).get('name', 'N/A'), style=row_style)
-    
-    info_text = Text("Use ↑/↓ or j/k to select, Enter/l to play, Esc/h to go back", justify="center")
-    return Group(Align.center(table), Align.center(info_text))
+    return Align.center(table)
 
 def generate_player_renderable(video: dict, progress: Progress) -> Align:
     title = video.get('title', 'N/A')
