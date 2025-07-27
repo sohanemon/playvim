@@ -1,2 +1,4 @@
 rich
 youtube-search-python
+readchar
+httpx==0.25.0
